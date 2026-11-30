@@ -1,0 +1,46 @@
+# Converted from the user-selected Surge module; not recovered from the previous chat.
+# Source: https://github.com/k6nfmm7dbr-commits/hongguo-lite/blob/main/surge/hongguo-lite-plus.sgmodule
+# Source blob SHA: 1d5276b8abe12246cc98bd76bd4571d91aa3e48f
+# Original author: Minis. Source date: 2026-10-06.
+# Preserve source rule scope. Optional commented CDN rules remain disabled.
+# Test build: no on-device effectiveness or compatibility claim.
+# MitM requires a locally generated/installed and trusted CA; no CA material is included.
+# Shared ByteDance domains can affect other apps. Disable this override if loading fails.
+name: '红果短剧瘦身 · HongGuo Lite Plus（Stash 测试版）'
+desc: '由用户指定的 Surge 模块转换；未验证真机去广告效果。HTTPS Mock 需要本机 MitM 及证书信任；异常时停用此覆写。'
+author: 'Minis (upstream)'
+homepage: 'https://github.com/k6nfmm7dbr-commits/hongguo-lite'
+date: '2026-11-30'
+version: '0.1.0-test'
+rules:
+  - 'DOMAIN-KEYWORD,pangolin,REJECT'
+  - 'DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT'
+  - 'DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT'
+  - 'DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT'
+  - 'DOMAIN,zlink.ugsdk.cn,REJECT'
+  - 'DOMAIN-REGEX,^ads[0-9]+-normal\.zijieapi\.com$,REJECT'
+  - 'DOMAIN,mon.toutiaocloud.net,REJECT'
+  - 'DOMAIN,mon.toutiaocloud.com,REJECT'
+  - 'DOMAIN,i.snssdk.com,REJECT'
+  - 'DOMAIN,i-lq.snssdk.com,REJECT'
+  - 'DOMAIN,is.snssdk.com,REJECT'
+  - 'DOMAIN,is-lq.snssdk.com,REJECT'
+  - 'DOMAIN-KEYWORD,applog.fqnovel.com,REJECT'
+  - 'DOMAIN-KEYWORD,-misc.fqnovel.com,REJECT'
+http:
+  mitm:
+    - '*.pangolin-sdk-toutiao.com'
+    - '*.pangolin-sdk-toutiao-b.com'
+    - '*.pangolin-sdk-toutiao1.com'
+    - '*.snssdk.com'
+  mock:
+    - match: '^https://[^/]*pangolin-sdk-toutiao[^/]*/api/ad/union/sdk/'
+      text: '{}'
+      status-code: 200
+      headers:
+        Content-Type: application/json
+    - match: '^https://[^/]*\.snssdk\.com/api/ad/'
+      text: '{}'
+      status-code: 200
+      headers:
+        Content-Type: application/json
